@@ -1,0 +1,76 @@
+name: Screen Studio CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100.1"
+      - run: cargo generate-lockfile
+        if: ${{ hashFiles('Cargo.lock') == '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolved-lockfile
+          path: Cargo.lock
+          if-no-files-found: error
+  test:
+    needs: resolve
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: resolved-lockfile
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100.1"
+          components: clippy
+      - name: Check workspace (Windows full stack)
+        if: ${{ runner.os == 'Windows' }}
+        run: cargo check --workspace --all-targets --locked
+      - name: Test workspace (Windows full stack)
+        if: ${{ runner.os == 'Windows' }}
+        run: cargo test --workspace --locked
+      - name: Clippy workspace (Windows full stack)
+        if: ${{ runner.os == 'Windows' }}
+        run: cargo clippy --workspace --all-targets --locked
+      - name: Diagnostics smoke check (Windows)
+        if: ${{ runner.os == 'Windows' }}
+        run: cargo run --locked -p screen-studio -- --diagnostics
+      # ubuntu-latest builds only studio-core plus non-Windows stub targets
+      # because Windows GUI, capture, audio, and Win32 crates are gated under [target.'cfg(windows)'.dependencies].
+      - name: Check studio-core and non-Windows stub CLI (Linux)
+        if: ${{ runner.os == 'Linux' }}
+        run: |
+          cargo check --workspace --all-targets --locked
+          cargo test --workspace --locked
+          cargo clippy --workspace --all-targets --locked
+          cargo run --locked -p screen-studio -- --diagnostics
+  package:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: resolved-lockfile
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.100.1"
+          targets: x86_64-pc-windows-msvc
+      - name: Build and package experimental release (Windows PowerShell 5.1)
+        shell: powershell
+        run: ./scripts/package.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screen-studio-experimental-win-x64
+          path: dist/*.zip
+          if-no-files-found: error
