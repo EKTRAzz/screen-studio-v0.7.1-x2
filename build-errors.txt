@@ -1,0 +1,6 @@
+﻿Screen Studio verification log - 2026-12-01T22:45:20.7014689+07:00
+> rustc --version
+rustc 1.100.1 (20ddd0171 2026-11-25)
+> cargo --version
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+ERROR: MSVC linker (link.exe) not found. Install Visual Studio 2017+ or Build Tools for Visual Studio with Desktop development with C++.

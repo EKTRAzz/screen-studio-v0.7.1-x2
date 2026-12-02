@@ -1,0 +1,8 @@
+4 Cargo manifests parsed
+CI YAML parsed; test and package lockfile flow confirmed structurally
+short reference RIFF fixture recognized: 1.000000 s, PCM16 48 kHz stereo; decoded successfully
+eight-hour reference RF64 fixture recognized: 28800.000000 s, PCM16 48 kHz stereo; sparse file metadata only
+Reference header transition at RIFF size boundary passed
+Cargo/rustc absent; 0 Rust tests run; PowerShell/Windows runtime not tested
+43 Rust test declarations present (not executed)
+Reference WAV fixtures were generated independently in Python using the same layout; they do not verify the Rust writer. No 8-hour live recording was performed.

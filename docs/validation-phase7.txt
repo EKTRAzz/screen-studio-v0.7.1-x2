@@ -1,0 +1,11 @@
+PASS readable partial MP4 full decode
+PASS truncated MP4 rejected
+PASS audio-only rejected
+PASS recovered MKV decodes and source hash unchanged
+PASS hard-link publication rejects existing destination (Linux)
+PASS manifest Cargo.toml
+PASS manifest apps/desktop/Cargo.toml
+PASS manifest crates/studio-core/Cargo.toml
+PASS manifest crates/platform-windows/Cargo.toml
+PASS CI YAML syntax
+External command / filesystem smoke tests only; Rust integration, CI execution, Windows, PowerShell and installer untested.

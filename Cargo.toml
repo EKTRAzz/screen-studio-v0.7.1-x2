@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = ["apps/desktop", "crates/studio-core", "crates/platform-windows"]
+
+[workspace.package]
+version = "0.7.1"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+studio-core = { path = "crates/studio-core" }
+platform-windows = { path = "crates/platform-windows" }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
