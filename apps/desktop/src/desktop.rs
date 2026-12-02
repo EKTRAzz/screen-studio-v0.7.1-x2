@@ -19,7 +19,7 @@ use windows_capture::{capture::{Context, GraphicsCaptureApiHandler},
 slint::slint! { import { Button, CheckBox, LineEdit, ComboBox, Slider } from "std-widgets.slint";
     export component StudioWindow inherits Window {
         title: "Screen Studio";
-        width: 1000px; height: 800px; min-width: 900px; min-height: 720px;
+        preferred-width: 1000px; preferred-height: 800px; min-width: 900px; min-height: 720px;
         background: root.eco-glass ? #101722 : @linear-gradient(125deg, #101d31, #101722 55%, #263449);
         in-out property <bool> professional: false;
         in-out property <int> performance-choice: 0;
@@ -97,7 +97,7 @@ slint::slint! { import { Button, CheckBox, LineEdit, ComboBox, Slider } from "st
                         CheckBox { text: "Separate WAVs"; checked <=> root.stems; enabled: !root.busy; }
                         Rectangle { horizontal-stretch: 1; }
                     }
-                    Text { text: root.audio-level; color: #7ee6bb; font-size: 12px; }
+                    Text { text: root.audio-level; color: rgb(126, 230, 187); font-size: 12px; }
                     if root.professional: HorizontalLayout { spacing: 8px;
                         Text { text: "APP PID (disable system audio)"; color: #a2b4d3; vertical-alignment: center; font-size: 12px; }
                         LineEdit { text <=> root.process-pid; enabled: !root.busy; horizontal-stretch: 1; }
