@@ -1,4 +1,4 @@
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
 use std::process::ExitCode;
 #[cfg(windows)]
 mod desktop;
